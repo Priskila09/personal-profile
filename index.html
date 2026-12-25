@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Priskila Natalia Tsunami | Penetration Tester</title>
+<meta name="description" content="Priskila Natalia Tsunami, cyber security enthusiast and penetration tester in Indonesia. Mobile, web, API and payment terminal security testing, plus ransomware detection research.">
+<meta property="og:title" content="Priskila Natalia Tsunami | Penetration Tester">
+<meta property="og:description" content="Mobile, web, API and payment terminal security testing, plus ransomware detection research.">
+<meta property="og:type" content="profile">
+<meta name="theme-color" content="#0d1420">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230d1420'/%3E%3Cpath d='M2 21q7-16 14-5t14-5v17H2z' fill='%23f2a93b'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+:root {
+  --bg: #0d1420; --deep: #080d16; --line: #2f3e58;
+  --text: #ece7db; --muted: #a7b1c2; --signal: #f2a93b;
+  --paper: #e9e6de; --ink: #141b28; --ink-2: #4a5364; --rust: #96330b;
+  --sans: Archivo, "Segoe UI", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", Consolas, monospace;
+  --out: cubic-bezier(.2, .8, .2, 1);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 4rem; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 400 1.0625rem/1.6 var(--sans); overflow-x: clip; }
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--signal); outline-offset: 3px; }
+.wrap { width: min(100% - 2.5rem, 76rem); margin-inline: auto; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.skip { position: absolute; left: 1rem; top: -6rem; z-index: 9; padding: .75rem 1rem; background: var(--signal); color: var(--bg); }
+.skip:focus { top: 1rem; }
+
+/* ---------- top bar ---------- */
+.top { position: sticky; top: 0; z-index: 5; background: var(--bg); }
+.top .wrap { display: flex; justify-content: space-between; align-items: center; min-height: 3.5rem; }
+.top a, .menu { display: inline-flex; align-items: center; min-height: 44px; color: var(--text); text-decoration: none; font-weight: 500; }
+.menu { padding: 0 1rem; margin-right: -1rem; background: none; border: 0; font-weight: 600; }
+#nav { position: fixed; inset: 0; width: 100%; height: 100%; margin: 0; padding: 1.25rem; border: 0; background: var(--signal); color: var(--bg); }
+#nav a { color: inherit; font-size: clamp(1.75rem, 9vw, 2.75rem); font-weight: 800; font-stretch: 115%; line-height: 1.1; min-height: 3.5rem; letter-spacing: -.02em; }
+#nav .menu { float: right; color: inherit; margin: -.75rem -.5rem 0 0; }
+#nav ul { clear: both; padding-top: 1rem; }
+#nav:popover-open li { animation: rise .4s var(--out) backwards; animation-delay: calc(var(--i) * 40ms); }
+@keyframes rise { from { opacity: 0; transform: translateY(1.5rem); } }
+
+/* ---------- hero ---------- */
+.hero { position: relative; display: flex; flex-direction: column; min-height: calc(100svh - 3.5rem); overflow: hidden; }
+.hero .wrap { padding-top: clamp(1.25rem, 5vh, 3.5rem); }
+h1 { font-size: clamp(2.5rem, 7.4vw, 6.25rem); font-weight: 700; line-height: 1; letter-spacing: -.04em; text-wrap: balance; }
+.pitch { display: grid; gap: 1.5rem; margin-top: clamp(1.25rem, 3vw, 2.25rem); }
+.pitch p { max-width: 36ch; font-size: clamp(1.125rem, 2vw, 1.5rem); line-height: 1.4; }
+.pitch .who { margin-top: .5rem; font-size: 1.0625rem; color: var(--muted); }
+.actions { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; }
+.btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 1.375rem; border: 2px solid currentColor; font-weight: 650; text-decoration: none; color: var(--text); transition: background-color .15s, color .15s; }
+.btn:hover { background: var(--text); color: var(--bg); }
+.btn.primary { background: var(--signal); border-color: var(--signal); color: var(--bg); }
+.btn.primary:hover { background: var(--text); border-color: var(--text); }
+#sea { flex: 1; display: block; width: 100%; min-height: 210px; margin-top: .5rem; }
+.pause { position: absolute; right: 1.25rem; bottom: 1rem; min-height: 44px; padding: 0 1rem; border: 0; background: var(--bg); color: var(--text); font-size: .9375rem; }
+
+/* ---------- shared section type ---------- */
+section { padding-block: clamp(4rem, 9vw, 8rem); }
+h2 { max-width: 18ch; font-size: clamp(2.125rem, 6vw, 4.75rem); font-weight: 800; font-stretch: 112%; line-height: 1; letter-spacing: -.035em; text-wrap: balance; }
+.js h2 { clip-path: inset(-10% 100% -20% 0); transition: clip-path .9s var(--out); }
+.js .seen h2 { clip-path: inset(-10% -5% -20% 0); }
+h3 { font-size: 1.375rem; font-weight: 700; line-height: 1.25; letter-spacing: -.01em; text-wrap: pretty; }
+.sub { margin-top: 1.25rem; max-width: 56ch; color: var(--muted); }
+
+/* ---------- lab ---------- */
+.lab { background: var(--deep); }
+.checks { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 2.5rem; }
+.checks button { min-height: 44px; padding: 0 1rem; border: 1px solid var(--line); background: none; font-weight: 550; transition: background-color .15s, color .15s; }
+.checks button:hover { border-color: var(--signal); }
+.checks [aria-pressed=true] { background: var(--text); border-color: var(--text); color: var(--bg); }
+.bench { display: grid; gap: 2rem; margin-top: 2rem; }
+.request { min-height: 5.5rem; font: 400 clamp(.875rem, 3.9vw, 1.25rem)/1.6 var(--mono); overflow-wrap: anywhere; }
+.request span { display: block; width: fit-content; max-width: 100%; }
+.request mark { background: var(--signal); color: var(--bg); padding: 0 .2em; }
+.go .request span { animation: type .5s steps(24) backwards; }
+.go .request span + span { animation-delay: .4s; }
+@keyframes type { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+.switch { display: grid; grid-template-columns: 1fr 1fr; max-width: 24rem; margin-top: 1.25rem; border: 2px solid var(--text); }
+.switch button { min-height: 48px; border: 0; background: none; font-weight: 650; }
+.switch [aria-pressed=true] { background: var(--text); color: var(--bg); }
+.explain { margin-top: 1.5rem; max-width: 46ch; min-height: 5rem; font-size: 1.1875rem; line-height: 1.5; }
+.phone { justify-self: center; display: flex; flex-direction: column; width: min(100%, 17.5rem); height: 25rem; padding: 1.25rem; border: 10px solid #26334a; border-radius: 2.25rem; background: var(--paper); color: var(--ink); overflow: hidden; }
+.phone small { font-size: .875rem; color: var(--ink-2); }
+.result { margin-block: auto; }
+.result b { display: block; font-size: 2rem; font-weight: 800; line-height: 1.05; letter-spacing: -.03em; }
+.result p { margin-top: .75rem; line-height: 1.45; }
+.verdict { margin: 0 -1.25rem -1.25rem; padding: .875rem 1.25rem 1.125rem; font-weight: 700; background: var(--rust); color: #fff; }
+.fixed .verdict { background: #17594a; }
+.go .result { animation: rise .4s .85s var(--out) backwards; }
+.go .verdict { animation: up .35s 1.1s var(--out) backwards; }
+@keyframes up { from { transform: translateY(100%); } }
+.kit { display: grid; gap: 1.5rem 3rem; margin-top: clamp(3rem, 7vw, 5rem); }
+.kit dt { font-weight: 700; }
+.kit dd { color: var(--muted); }
+
+/* ---------- report ---------- */
+.report { background: var(--paper); color: var(--ink); }
+.report :focus-visible { outline-color: var(--rust); }
+.report .sub { color: var(--ink-2); }
+.findings { margin-top: 3rem; }
+.findings li { display: grid; gap: 1.5rem; padding-block: 2rem; border-top: 2px solid var(--ink); }
+.findings h3 { margin-top: .75rem; }
+.findings p { margin-top: .75rem; max-width: 52ch; }
+.findings a { display: block; overflow: hidden; border: 1px solid #b9b5a9; }
+.findings img { display: block; width: 100%; height: auto; max-height: 26rem; object-fit: cover; object-position: top; transition: transform .5s var(--out); }
+.findings a:hover img { transform: scale(1.04); }
+figcaption { margin-top: .5rem; font-size: .9375rem; color: var(--ink-2); }
+.sev { font-size: .9375rem; font-weight: 600; color: var(--ink-2); }
+.sev { display: inline-block; }
+.sev.hot { padding: .125rem .5rem; background: var(--rust); color: #fff; }
+
+.findings a { cursor: zoom-in; }
+.viewer { width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 1rem; border: 0; background: rgb(8 13 22 / .94); color: var(--text); }
+.viewer[open] { display: grid; grid-template-rows: auto minmax(0, 1fr); gap: 1rem; animation: fade .2s; }
+.viewer .btn { justify-self: end; }
+.viewer figure { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 0; }
+.viewer img { min-height: 0; max-width: 100%; max-height: 100%; object-fit: contain; }
+.viewer figcaption { color: var(--text); text-align: center; }
+html:has(.viewer[open]) { overflow: hidden; }
+@keyframes fade { from { opacity: 0; } }
+
+/* ---------- path ---------- */
+.gantt { position: relative; margin-top: 3rem; padding-bottom: 2.25rem; }
+.years { position: absolute; inset: 0; }
+.years i { position: absolute; top: 0; bottom: 0; left: calc(var(--m) / 64 * 100%); border-left: 1px solid var(--line); font-style: normal; }
+.years span { position: absolute; bottom: 0; left: .4rem; font-size: .875rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.gantt li { position: relative; padding-block: .625rem; }
+.gantt strong, .gantt em { position: relative; background: var(--bg); }
+.gantt strong { font-weight: 650; }
+.gantt em { font-style: normal; color: var(--muted); padding-left: .5rem; }
+.bar { display: block; height: 1.5rem; margin: .375rem 0 0 calc(var(--from) / 64 * 100%); width: calc((var(--to) - var(--from)) / 64 * 100%); background: var(--muted); transform-origin: left; }
+.bar.work { background: var(--signal); }
+.bar.soft { background: linear-gradient(90deg, transparent, var(--muted) 30% 70%, transparent); }
+.js .bar { transform: scaleX(0); transition: transform 1.1s var(--out); transition-delay: calc(var(--i) * 180ms); }
+.js .seen .bar { transform: none; }
+.jobs { display: grid; gap: 3rem; margin-top: 4rem; }
+.when { margin-top: .25rem; color: var(--muted); }
+.jobs ul { display: grid; gap: .75rem; margin-top: 1rem; padding-left: 1.1rem; list-style: disc; max-width: 58ch; }
+.jobs li::marker { color: var(--signal); }
+.jobs p + p { margin-top: .75rem; }
+
+/* ---------- research ---------- */
+.research { background: var(--deep); }
+#filter { display: block; width: 100%; height: clamp(150px, 22vw, 280px); margin-top: 2.5rem; }
+.lead-paper { margin-top: 1.75rem; }
+.lead-paper h3 { max-width: 30ch; font-size: clamp(1.375rem, 3.4vw, 2.5rem); font-weight: 700; line-height: 1.12; letter-spacing: -.025em; }
+.lead-paper p { margin-top: 1rem; color: var(--muted); }
+.lead-paper b { color: var(--signal); font-weight: 600; }
+.papers { display: grid; gap: 2.5rem 4rem; margin-top: 3.5rem; }
+.papers p { margin-top: .5rem; color: var(--muted); }
+.papers a { display: inline-flex; align-items: center; min-height: 44px; color: var(--signal); text-underline-offset: .25em; }
+.papers a:hover { color: var(--text); }
+
+/* ---------- certs ---------- */
+.wall { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 9.5rem), 1fr)); gap: 2.25rem 1.25rem; margin-top: 3rem; }
+.wall b { display: block; font-size: clamp(1.25rem, 5.4vw, 2rem); font-weight: 800; font-stretch: 80%; line-height: 1.1; letter-spacing: -.02em; transition: color .2s, font-stretch .35s var(--out); }
+.wall li:hover b { color: var(--signal); font-stretch: 100%; }
+.wall span { display: block; margin-top: .375rem; font-size: 1rem; line-height: 1.35; }
+.wall small { display: block; margin-top: .25rem; font-size: .9rem; line-height: 1.4; color: var(--muted); }
+
+/* ---------- contact ---------- */
+.contact { background: var(--signal); color: var(--bg); }
+.contact :focus-visible, #nav :focus-visible { outline-color: var(--bg); }
+.contact .sub { color: inherit; }
+.mail { display: inline-block; margin-top: 2rem; padding-block: .5rem; color: inherit; font-size: clamp(1.125rem, 5.5vw, 4rem); font-weight: 800; letter-spacing: -.03em; line-height: 1.2; text-decoration-thickness: .06em; text-underline-offset: .15em; }
+.mail:hover { text-decoration-thickness: .14em; }
+.contact .btn { margin-top: 1.5rem; color: var(--bg); }
+.contact .btn:hover { background: var(--bg); color: var(--signal); }
+footer { margin-top: 4rem; }
+
+@media (min-width: 60rem) {
+  .menu { display: none; }
+  #nav { display: block; position: static; width: auto; height: auto; padding: 0; background: none; color: var(--text); overflow: visible; }
+  #nav ul { display: flex; gap: 1.75rem; padding: 0; }
+  #nav a { font-size: 1rem; font-weight: 500; font-stretch: 100%; letter-spacing: 0; min-height: 44px; }
+  #nav a:hover, #nav a[aria-current] { color: var(--signal); }
+  .pitch { grid-template-columns: 1fr auto; align-items: end; }
+  .pitch p { max-width: 60ch; }
+  .bench { grid-template-columns: 1fr 22rem; gap: 4rem; align-items: center; }
+  .kit { grid-template-columns: repeat(3, 1fr); }
+  .wall { grid-template-columns: repeat(4, 1fr); gap: 3rem 2rem; }
+  .findings li { grid-template-columns: 1fr 1.4fr; gap: 4rem; padding-block: 3rem; }
+  .jobs, .papers { grid-template-columns: 1fr 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .pause { display: none; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap">
+    <a href="#main">Priskila Tsunami</a>
+    <button class="menu" popovertarget="nav">Menu</button>
+    <nav id="nav" popover aria-label="Main">
+      <button class="menu" popovertarget="nav" popovertargetaction="hide">Close</button>
+      <ul>
+        <li style="--i:0"><a href="#lab">Mobile lab</a></li>
+        <li style="--i:1"><a href="#report">Case study</a></li>
+        <li style="--i:2"><a href="#experience">Experience</a></li>
+        <li style="--i:3"><a href="#research">Research</a></li>
+        <li style="--i:4"><a href="#certifications">Certifications</a></li>
+        <li style="--i:5"><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="hero">
+    <div class="wrap">
+      <h1>Priskila Natalia Tsunami</h1>
+      <div class="pitch">
+        <div>
+          <p>Breaking things politely, with permission and a report.</p>
+          <p class="who">Cyber security enthusiast and penetration tester in Indonesia.</p>
+        </div>
+        <div class="actions">
+          <a class="btn primary" href="mailto:priskila.tsunami@gmail.com">Email me</a>
+          <a class="btn" href="https://id.linkedin.com/in/priskila-natalia-tsunami-006a53260" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        </div>
+      </div>
+    </div>
+    <canvas id="sea" aria-hidden="true"></canvas>
+    <button class="pause" type="button" aria-pressed="false">Pause motion</button>
+  </div>
+
+  <section id="lab" class="lab">
+    <div class="wrap">
+      <h2>Break it, then fix it</h2>
+      <p class="sub">Mobile apps are my main focus. Pick a weakness I test for, see what an attacker gets, then switch on the fix. This is a simulation with made-up data.</p>
+      <div class="checks" role="group" aria-label="Weakness"></div>
+      <div class="bench">
+        <div>
+          <div class="request"></div>
+          <div class="switch" role="group" aria-label="App state">
+            <button type="button" data-fixed="0">Vulnerable</button>
+            <button type="button" data-fixed="1">Fixed</button>
+          </div>
+          <p class="explain" aria-live="polite"></p>
+        </div>
+        <div class="phone">
+          <small>Demo app</small>
+          <div class="result"><b></b><p></p></div>
+          <div class="verdict"></div>
+        </div>
+      </div>
+      <noscript><p class="sub">I test for IDOR, OTP bypass, deepfake onboarding, OTP brute force and flooding, response manipulation, hardcoded API keys, invalid transaction amounts, and user enumeration.</p></noscript>
+      <dl class="kit">
+        <div><dt>What I test</dt><dd>Android and iOS apps, web applications, APIs, EDC / payment terminals</dd></div>
+        <div><dt>Tools I use</dt><dd>Burp Suite, Frida, Objection, JADX, Nmap, SQLMap, Nessus, Acunetix</dd></div>
+        <div><dt>Red team work</dt><dd>Phishing campaign simulation and stress testing (DDoS simulation)</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section id="report" class="report">
+    <div class="wrap">
+      <h2>Taking over a demo bank</h2>
+      <p class="sub">Practice lab, November to December 2026. Altoro Mutual (testfire.net) is a deliberately vulnerable bank website that HCL publishes for security testing. I assessed it for my CEH class and wrote a full report. These are five of the findings, each with its evidence. Select a screenshot to view it full size.</p>
+      <ol class="findings">
+        <li>
+          <div>
+            <span class="sev hot">Critical</span>
+            <h3>SQL injection in the login form</h3>
+            <p>A crafted login input bypassed authentication and opened the administrator account.</p>
+            <p><b>Fix:</b> use parameterized queries and a least-privilege database account.</p>
+          </div>
+          <figure>
+            <a href="images/altoro-sqli-admin.png"><img src="images/altoro-sqli-admin.png" width="1284" height="1224" loading="lazy" alt="Hello Admin User shown after the login was bypassed"></a>
+            <figcaption>The admin account, opened without its password</figcaption>
+          </figure>
+        </li>
+        <li>
+          <div>
+            <span class="sev hot">High</span>
+            <h3>Admin page open to regular users</h3>
+            <p>A regular user could request the admin page directly and reach the forms for adding users and changing passwords.</p>
+            <p><b>Fix:</b> check the user's role on the server for every request and deny by default.</p>
+          </div>
+          <figure>
+            <a href="images/altoro-admin-access.png"><img src="images/altoro-admin-access.png" width="1290" height="1301" loading="lazy" alt="Edit User Information admin page opened from a regular account"></a>
+            <figcaption>The admin page, opened from a regular account</figcaption>
+          </figure>
+        </li>
+        <li>
+          <div>
+            <span class="sev">Medium</span>
+            <h3>IDOR in account history</h3>
+            <p>Changing the account number in the URL showed another customer's history. The numbers are sequential, so they are easy to guess.</p>
+            <p><b>Fix:</b> verify that the signed-in user owns the requested account.</p>
+          </div>
+          <figure>
+            <a href="images/altoro-idor.png"><img src="images/altoro-idor.png" width="982" height="558" loading="lazy" alt="Two browser windows, signed in as jdoe and jsmith, both showing the history of account 800004"></a>
+            <figcaption>User jsmith, on the right, sees jdoe's account 800004</figcaption>
+          </figure>
+        </li>
+        <li>
+          <div>
+            <span class="sev">Medium</span>
+            <h3>CSRF on fund transfers</h3>
+            <p>A page outside the bank could submit a transfer using the victim's active session.</p>
+            <p><b>Fix:</b> require anti-CSRF tokens and set the SameSite cookie attribute.</p>
+          </div>
+          <figure>
+            <a href="images/altoro-csrf.png"><img src="images/altoro-csrf.png" width="982" height="563" loading="lazy" alt="Burp Suite showing the forged transfer request beside the resulting transactions in the demo bank"></a>
+            <figcaption>The forged request in Burp Suite and the transfer it created</figcaption>
+          </figure>
+        </li>
+        <li>
+          <div>
+            <span class="sev">Medium</span>
+            <h3>Exponent values accepted as amounts</h3>
+            <p>The transfer form accepted 10e-5 as an amount and confirmed the transfer, which then appeared as $0.00 in the history. Very large exponents were accepted too.</p>
+            <p><b>Fix:</b> accept only plain decimal amounts, use a decimal data type, and enforce limits on the server.</p>
+          </div>
+          <figure>
+            <a href="images/altoro-exponent.png"><img src="images/altoro-exponent.png" width="982" height="389" loading="lazy" alt="Edited request with a transfer amount of 10e-5 and the success message it returned"></a>
+            <figcaption>An amount of 10e-5 confirmed as a successful transfer</figcaption>
+          </figure>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="wrap">
+      <h2>Working while studying</h2>
+      <ol class="gantt">
+        <li class="years" aria-hidden="true"><i style="--m:4"><span>2023</span></i><i style="--m:16"><span>2024</span></i><i style="--m:28"><span>2025</span></i><i style="--m:40"><span>2026</span></i><i style="--m:52"><span>2027</span></i></li>
+        <li><strong>Bachelor's degree</strong><em>Sep 2022 – Dec 2025</em><span class="bar" style="--from:0;--to:40;--i:0"></span></li>
+        <li><strong>ACSI internship</strong><em>Feb – Aug 2025</em><span class="bar work" style="--from:29;--to:36;--i:1"></span></li>
+        <li><strong>ACSI contract</strong><em>Sep 2025 – Mar 2026</em><span class="bar work" style="--from:36;--to:43;--i:2"></span></li>
+        <li><strong>Master's degree</strong><em>2025 – 2027</em><span class="bar soft" style="--from:28;--to:64;--i:3"></span></li>
+      </ol>
+      <div class="jobs">
+        <article>
+          <h3>Cyber Security Consultant, Penetration Tester</h3>
+          <p class="when">PT Alpha Citra Siber Indonesia (ACSI), contract</p>
+          <ul>
+            <li>Performed security testing with a primary focus on Android and iOS applications, alongside web, API, and EDC / payment terminal assessments.</li>
+            <li>Identified, exploited, and documented vulnerabilities.</li>
+            <li>Presented findings and remediation recommendations to technical and non-technical stakeholders.</li>
+          </ul>
+        </article>
+        <article>
+          <h3>Penetration Testing Intern</h3>
+          <p class="when">PT Alpha Citra Siber Indonesia (ACSI), internship</p>
+          <ul>
+            <li>Tested web applications, APIs, mobile apps, and EDC payment devices under senior supervision.</li>
+            <li>Ran phishing campaign simulations to assess security awareness and response.</li>
+            <li>Executed stress testing (DDoS simulation) to evaluate resilience under high-volume attack conditions.</li>
+            <li>Assisted in exploiting and documenting security findings.</li>
+          </ul>
+        </article>
+        <article>
+          <h3>Master of Computer Science</h3>
+          <p class="when">Universitas Bina Nusantara, 2025 – 2027</p>
+        </article>
+        <article>
+          <h3>Bachelor of Computer Science, Cyber Security</h3>
+          <p class="when">Universitas Bina Nusantara, GPA 3.62 / 4.00</p>
+          <p>Coursework: Network Penetration Testing, Mobile Penetration Testing, Computer Network, Computer Security, Enterprise Network, IT Risk Management and IT Audit.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="research" class="research">
+    <div class="wrap">
+      <h2>Catching ransomware in stages</h2>
+      <canvas id="filter" aria-hidden="true"></canvas>
+      <div class="lead-paper">
+        <h3>Development of a Hybrid Ransomware Detection Framework Using Sequential Multi-Stage Filtering Mechanism for Optimizing Efficiency and Accuracy</h3>
+        <p>Thesis paper, presented at ICCSTS 2026, Institut Teknologi Bandung, 9–10 December 2026. <b>Publication pending.</b></p>
+      </div>
+      <div class="papers">
+        <article>
+          <h3>Proactive Behavior-Based Ransomware Detection Using System Monitor Log Feature Extraction (Sysmon) and Random Forest Algorithm</h3>
+          <p>Priskila Natalia Tsunami, et al. Procedia Computer Science, 2026, peer-reviewed. Presented at ICCSCI 2026, 18–19 June 2026.</p>
+          <a href="https://www.sciencedirect.com/science/article/pii/S1877050926028565" target="_blank" rel="noopener noreferrer">Read the paper on ScienceDirect</a>
+        </article>
+        <article>
+          <h3>Committee member, FEIA 2026</h3>
+          <p>International Symposium on Frontier of Engineering and Industrial Applications, BINUS University, 21–23 October 2026.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="certifications">
+    <div class="wrap">
+      <h2>Twelve certifications</h2>
+      <ul class="wall">
+        <li><b>CEH</b><span>Certified Ethical Hacker</span><small>EC-Council, Dec 2026</small></li>
+        <li><b>CMPen-Android</b><span>Certified Mobile Pentester – Android</span><small>The SecOps Group, Jul 2026, with Merit</small></li>
+        <li><b>CMPen-iOS</b><span>Certified Mobile Pentester – iOS</span><small>The SecOps Group, Jul 2026</small></li>
+        <li><b>CAPen</b><span>Certified AppSec Pentester</span><small>The SecOps Group, Apr 2026</small></li>
+        <li><b>Web-RTA</b><span>Certified Web Red Team Analyst</span><small>CyberWarFare Labs, Jan 2026</small></li>
+        <li><b>CRTA</b><span>Certified Red Team Analyst</span><small>CyberWarFare Labs, Dec 2025</small></li>
+        <li><b>CAP</b><span>Certified AppSec Practitioner v2</span><small>The SecOps Group, May 2025, with Merit</small></li>
+        <li><b>CNSP</b><span>Certified Network Security Practitioner</span><small>The SecOps Group, Mar 2026, with Merit</small></li>
+        <li><b>CBTP</b><span>Certified Blue Team Practitioner</span><small>The SecOps Group, Mar 2026, with Merit</small></li>
+        <li><b>C3SA</b><span>Certified Cyber Security Analyst</span><small>CyberWarFare Labs, Feb 2026</small></li>
+        <li><b>ACA</b><span>Alibaba Cloud Certified Associate – Cloud Engineer</span><small>Alibaba Cloud, valid until Feb 2028</small></li>
+        <li><b>CCEP</b><span>Certified Cybersecurity Educator Professional</span><small>Red Team Leaders, Nov 2025</small></li>
+      </ul>
+      <p class="sub">Certificate IDs are available on request for verification.</p>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <div class="wrap">
+      <h2>Need something tested?</h2>
+      <p class="sub">I'm looking for a role as a Penetration Tester or Cyber Security Consultant. I speak Indonesian (native) and English (professional).</p>
+      <a class="mail" href="mailto:priskila.tsunami@gmail.com">priskila.tsunami@gmail.com</a><br>
+      <a class="btn" href="https://id.linkedin.com/in/priskila-natalia-tsunami-006a53260" target="_blank" rel="noopener noreferrer">Connect on LinkedIn</a>
+      <footer>© 2026 Priskila Natalia Tsunami</footer>
+    </div>
+  </section>
+</main>
+
+<dialog class="viewer" aria-label="Screenshot">
+  <button type="button" class="btn primary">Close</button>
+  <figure><img alt=""><figcaption></figcaption></figure>
+</dialog>
+
+<script>
+const $ = (s, el = document) => el.querySelector(s);
+const still = matchMedia('(prefers-reduced-motion: reduce)');
+let paused = false;
+const loops = [];
+
+// Runs draw(time) at ~30fps while the canvas is on screen and motion is allowed.
+function animate(canvas, setup, draw) {
+  const ctx = canvas.getContext('2d');
+  let visible = false, raf = 0, last = 0, t = 0;
+  const frame = now => {
+    raf = requestAnimationFrame(frame);
+    if (now - last < 32) return;
+    t += Math.min(now - last, 60) / 1000; last = now;
+    draw(ctx, t);
+  };
+  const update = () => {
+    cancelAnimationFrame(raf);
+    if (visible && !paused && !still.matches) raf = requestAnimationFrame(frame);
+  };
+  const size = () => {
+    const dpr = Math.min(devicePixelRatio || 1, 2), w = canvas.clientWidth, h = canvas.clientHeight;
+    canvas.width = w * dpr; canvas.height = h * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    setup(w, h); draw(ctx, t);
+  };
+  new ResizeObserver(size).observe(canvas);
+  document.fonts?.ready.then(size);
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; update(); }).observe(canvas);
+  still.addEventListener('change', update);
+  loops.push(update);
+}
+
+// Hero: a sea made of the weaknesses I test for. The pointer raises a swell.
+(() => {
+  const canvas = $('#sea');
+  const words = ['IDOR', 'OTP BYPASS', 'SQL INJECTION', 'XSS', 'RESPONSE MANIPULATION', 'CSRF', 'HARDCODED KEYS',
+    'USER ENUMERATION', 'BROKEN ACCESS CONTROL', 'RATE LIMITS', 'CLICKJACKING', 'DEEPFAKE'];
+  const text = words.join('   ') + '   ';
+  let w, h, rows = [], mx = -999, my = 0, tx = 0, ty = 0, power = 0;
+  canvas.parentElement.addEventListener('pointermove', e => {
+    const r = canvas.getBoundingClientRect();
+    tx = e.clientX - r.left; ty = e.clientY - r.top; power = 1;
+    if (mx < 0) { mx = tx; my = ty; }
+  }, { passive: true });
+  animate(canvas, (W, H) => {
+    w = W; h = H; rows = [];
+    const small = w < 600;
+    for (let y = h * .24, i = 0; y < h + 20; i++) {
+      const k = Math.min((y - h * .24) / (h * .76), 1), f = (small ? 9 : 10) + k * (small ? 6 : 10);
+      rows.push({ y, f, k, off: i * 37 });
+      y += f * 1.25;
+    }
+  }, (ctx, t) => {
+    ctx.clearRect(0, 0, w, h);
+    mx += (tx - mx) * .12; my += (ty - my) * .12; power *= .985;
+    const amp = Math.min(h * .13, 38);
+    rows.forEach((r, i) => {
+      ctx.font = `500 ${r.f}px "IBM Plex Mono", Consolas, monospace`;
+      const cw = r.f * .68, shift = t * (6 + r.k * 12), first = Math.floor(shift / cw);
+      for (let c = 0; c * cw < w + cw * 2; c++) {
+        const ch = text[(first + c + r.off) % text.length];
+        if (ch === ' ') continue;
+        const x = c * cw - (shift % cw);
+        let v = Math.sin(x * .0062 - t * .9 + i * .42) * .65 + Math.sin(x * .0135 + t * .6 - i * .3) * .35;
+        const dx = (x - mx) / 130, dy = (r.y - my) / 90;
+        v += power * 1.1 * Math.exp(-dx * dx - dy * dy);
+        const crest = v > .62;
+        ctx.globalAlpha = crest ? 1 : Math.max(.16, .34 + v * .4) * (.55 + r.k * .45);
+        ctx.fillStyle = crest ? '#f2a93b' : '#8ea3c4';
+        ctx.fillText(ch, x, r.y - v * amp * (.5 + r.k * .5));
+      }
+    });
+    ctx.globalAlpha = 1;
+  });
+})();
+
+// Research: events pass through three filter stages; only a few flagged ones remain.
+(() => {
+  const gates = [.28, .54, .78];
+  let w, h, prev = 0;
+  const dots = Array.from({ length: 190 }, () => {
+    const r = Math.random();
+    return { x: Math.random(), y: .05 + Math.random() * .9, v: .03 + Math.random() * .035, stop: r < .5 ? 0 : r < .76 ? 1 : r < .9 ? 2 : 3 };
+  });
+  animate($('#filter'), (W, H) => { w = W; h = H; }, (ctx, t) => {
+    const dt = t - prev; prev = t;
+    ctx.clearRect(0, 0, w, h);
+    ctx.fillStyle = '#5a6b88';
+    for (const g of gates) ctx.fillRect(Math.round(g * w), 0, 2, h);
+    for (const d of dots) {
+      if ((d.x += d.v * dt) > 1) { d.x = 0; d.y = .05 + Math.random() * .9; }
+      const past = d.x - (gates[d.stop] ?? 2);
+      if (past > .05) continue;
+      const hot = d.stop === 3 && d.x > gates[2], s = hot ? 9 : 4;
+      ctx.globalAlpha = past > 0 ? 1 - past / .05 : 1;
+      ctx.fillStyle = hot ? '#f2a93b' : '#8ea3c4';
+      ctx.fillRect(d.x * w - s / 2, d.y * h - s / 2, s, s);
+    }
+    ctx.globalAlpha = 1;
+  });
+})();
+
+$('.pause').addEventListener('click', e => {
+  paused = !paused;
+  e.target.setAttribute('aria-pressed', paused);
+  e.target.textContent = paused ? 'Play motion' : 'Pause motion';
+  loops.forEach(f => f());
+});
+
+// Mobile lab. All values are fixed strings written here, so innerHTML is safe.
+(() => {
+  // name, request lines, [screen title, text, verdict] when vulnerable, same when fixed, risk, fix
+  const checks = [
+    ['IDOR', ['POST /transfer', '{ "sender": <mark>"uuid-B"</mark> }', 'Signed in as uuid-A'],
+      ['Transfer sent', 'The payment was made as user B.', 'Wrong user charged'],
+      ['Transfer refused', 'The sender does not match your session.', 'Blocked'],
+      'Swapping my UUID for another user\'s makes the transaction go through in their name.', 'The server takes the sender from the session and refuses any other UUID.'],
+    ['OTP bypass', ['Wrong code, response edited', '{ "status": <mark>"failed" to "success"</mark> }'],
+      ['Next step', 'Registration continues without a valid code.', 'OTP bypassed'],
+      ['Enter your code', 'The server never confirmed this number.', 'Blocked'],
+      'During registration, replacing the failed response with a successful one lets the user continue to the next step.', 'The server records the OTP result and checks it again before every later step.'],
+    ['Deepfake onboarding', ['Face check during sign-up', 'camera = <mark>deepfake video</mark>'],
+      ['Face verified', 'The app accepted a generated face.', 'Fake identity accepted'],
+      ['Check failed', 'We could not confirm a live person.', 'Blocked'],
+      'If the face check is weak, a generated face can open an account in someone else\'s name.', 'Liveness detection, blocking of virtual cameras, and manual review of suspicious sign-ups.'],
+    ['OTP brute force', ['POST /otp/verify', '{ "otp": <mark>"0000" to "9999"</mark> }'],
+      ['Code accepted', 'Found by trying every combination.', 'Code guessed'],
+      ['Too many attempts', 'Wait before requesting a new code.', 'Blocked'],
+      'Unlimited attempts make codes guessable. Unlimited resends can also flood a user with messages.', 'Attempts and resends are limited, and codes expire quickly.'],
+    ['Response manipulation', ['Server response, edited in transit', '{ "verified": <mark>true</mark> }'],
+      ['Feature unlocked', 'The app trusted the edited response.', 'Check bypassed'],
+      ['Verify first', 'The server has no record of your verification.', 'Blocked'],
+      'Editing a response unlocks a step when the app alone decides what is verified.', 'The server enforces every verification result.'],
+    ['Hardcoded API key', ['App decompiled with JADX', 'google_api_key = <mark>"AIza…"</mark>'],
+      ['Key works', 'Anyone who unpacks the app can use it.', 'Key exposed'],
+      ['Key rejected', 'It only works for this app and API.', 'Blocked'],
+      'Opening the app package in JADX reveals keys left in the code, which can then be misused.', 'Keys are restricted by app and API, and secrets stay on the server.'],
+    ['Transaction amount', ['POST /transfer', '{ "amount": <mark>-500</mark> }'],
+      ['Transfer sent', 'Your balance went up by 500.', 'Balance corrupted'],
+      ['Invalid amount', 'Enter a positive number.', 'Blocked'],
+      'Negative or exponent values can corrupt balances or get around limits.', 'The server accepts only plain positive amounts within set limits.'],
+    ['User enumeration', ['POST /password/reset', '{ "user": <mark>"guess"</mark> }'],
+      ['No such user', 'Registered names get a different reply.', 'Users revealed'],
+      ['Request received', 'If the account exists, we sent an email.', 'Nothing revealed'],
+      'Different replies for valid and invalid accounts reveal who is registered.', 'Every request gets the same reply, and requests are limited.']
+  ];
+  const lab = $('.bench'), group = $('.checks');
+  let current = 0, fixed = false;
+  group.innerHTML = checks.map((c, i) => `<button type="button" data-i="${i}">${c[0]}</button>`).join('');
+  function render() {
+    const c = checks[current], [title, text, verdict] = c[fixed ? 3 : 2];
+    group.querySelectorAll('button').forEach((b, i) => b.setAttribute('aria-pressed', i === current));
+    document.querySelectorAll('.switch button').forEach(b => b.setAttribute('aria-pressed', (b.dataset.fixed === '1') === fixed));
+    $('.request').innerHTML = c[1].map(l => `<span>${l}</span>`).join('');
+    $('.result b').textContent = title;
+    $('.result p').textContent = text;
+    $('.verdict').textContent = verdict;
+    $('.explain').textContent = fixed ? c[5] : c[4];
+    lab.classList.toggle('fixed', fixed);
+    lab.classList.remove('go'); void lab.offsetWidth; lab.classList.add('go');
+  }
+  group.addEventListener('click', e => { if (e.target.dataset.i) { current = +e.target.dataset.i; fixed = false; render(); } });
+  $('.switch').addEventListener('click', e => { if (e.target.dataset.fixed) { fixed = e.target.dataset.fixed === '1'; render(); } });
+  render();
+})();
+
+// Screenshot viewer. Esc is built into <dialog>; a click anywhere but the image also closes it.
+(() => {
+  const viewer = $('.viewer'), img = $('img', viewer);
+  document.querySelectorAll('.findings a').forEach(a => a.addEventListener('click', e => {
+    if (e.ctrlKey || e.metaKey || e.shiftKey) return; // still allow opening in a new tab
+    e.preventDefault();
+    img.src = a.href;
+    img.alt = $('img', a).alt;
+    $('figcaption', viewer).textContent = $('figcaption', a.parentElement).textContent;
+    viewer.showModal();
+  }));
+  viewer.addEventListener('click', e => { if (e.target !== img) viewer.close(); });
+})();
+
+// Section reveals, current section in the menu, and closing the phone menu after a tap.
+(() => {
+  const nav = $('#nav'), links = [...nav.querySelectorAll('a')], sections = document.querySelectorAll('section[id]');
+  const reveal = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('seen'); reveal.unobserve(e.target); }
+  }), { rootMargin: '0px 0px -15% 0px' });
+  const spy = new IntersectionObserver(es => es.forEach(e => {
+    const a = links.find(l => l.hash === '#' + e.target.id);
+    if (a) e.isIntersecting ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current');
+  }), { rootMargin: '-40% 0px -59% 0px' });
+  sections.forEach(s => { reveal.observe(s); spy.observe(s); });
+  nav.addEventListener('click', e => { if (e.target.closest('a') && nav.matches(':popover-open')) nav.hidePopover(); });
+})();
+</script>
+</body>
+</html>

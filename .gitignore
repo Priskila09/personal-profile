@@ -1,0 +1,5 @@
+# Only the files the site needs are public; everything else stays local.
+/*
+!/.gitignore
+!/index.html
+!/images/
